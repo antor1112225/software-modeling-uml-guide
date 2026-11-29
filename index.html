@@ -3,632 +3,901 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Software Modeling – UML | Interactive Study Guide</title>
-  <meta name="description" content="Interactive visual reference for Software Modeling & UML: Use Case, Package, Class, Sequence, State, and Activity Diagrams." />
+  <title>UML Diagram Studio — Software Modeling</title>
+  <meta name="description" content="Interactive UML Diagram Studio covering Class, Use Case, Package, Sequence, State, Activity Diagrams and Model Answer Key." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Topbar -->
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:10px;">
-      <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="#overview" class="brand">
-        <span class="brand-badge">UML</span>
-        <span>Software Modeling</span>
-      </a>
+  <!-- Top Strip -->
+  <div class="strip">
+    <div class="wrap">
+      <span>SOFTWARE ENGINEERING · SOFTWARE MODELING (UML)</span>
+      <a href="https://github.com/antor1112225/software-modeling-uml-guide" target="_blank" rel="noopener">GitHub Repository ↗</a>
     </div>
-    <div class="topbar-actions">
-      <div class="search-wrap">
-        <span class="search-icon">🔍</span>
-        <input id="searchInput" class="search-input" type="search" placeholder="Search concepts, e.g. composition..." aria-label="Search UML topics" />
+  </div>
+
+  <!-- Hero Header -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Object-Oriented Software Engineering · 48 Slides + Answer Key</div>
+        <h1>UML Diagram Studio</h1>
+        <p class="hero-sub">Interactive Theory, Clickable SVG Diagrams, Java Examples &amp; Self-Check Quizzes</p>
       </div>
-      <button id="themeToggle" class="icon-btn" aria-label="Toggle color theme">🌙 Dark</button>
+      <div class="teacher">
+        <div class="teacher-label">Reference &amp; Sources</div>
+        <b>Lethbridge &amp; Laganière</b>
+        <span>OOSE using UML &amp; Java (2005)</span>
+        <span>Prof. Zarras · UOI SE Slides</span>
+      </div>
     </div>
-    <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
   </header>
 
-  <div class="layout">
-    <!-- Sidebar -->
-    <aside id="sidebar" class="sidebar" aria-label="Module navigation">
-      <div class="sidebar-label">Curriculum (48 Slides)</div>
-      <ul class="nav-list">
-        <li><a class="nav-link active" href="#overview"><span class="nav-num">0</span>Overview &amp; Sources</a></li>
-        <li><a class="nav-link" href="#use-cases"><span class="nav-num">1</span>Use Case Diagrams</a></li>
-        <li><a class="nav-link" href="#packages"><span class="nav-num">2</span>Package Diagrams</a></li>
-        <li><a class="nav-link" href="#classes"><span class="nav-num">3</span>Class Diagrams</a></li>
-        <li><a class="nav-link" href="#sequence"><span class="nav-num">4</span>Sequence Diagrams</a></li>
-        <li><a class="nav-link" href="#advanced-uc"><span class="nav-num">5</span>Advanced Use Cases</a></li>
-        <li><a class="nav-link" href="#state"><span class="nav-num">6</span>State Diagrams</a></li>
-        <li><a class="nav-link" href="#activity"><span class="nav-num">7</span>Activity Diagrams</a></li>
-        <li><a class="nav-link" href="#quiz"><span class="nav-num">✓</span>Self-Check Quiz</a></li>
-      </ul>
-      <div class="sidebar-footer">
-        <strong>Source Material</strong><br />
-        Lethbridge &amp; Laganière, <em>Object-Oriented Software Engineering: Practical Software Development using UML and Java</em> (2005)<br />
-        Prof. Zarras (UOI SE)
+  <!-- Sticky Primary Navigation -->
+  <nav class="primary-nav" aria-label="Diagrams">
+    <div class="wrap nav-tabs">
+      <a class="nav-tab" href="#class">Class Diagram</a>
+      <a class="nav-tab" href="#usecase">Use Case Diagram</a>
+      <a class="nav-tab" href="#package">Package Diagram</a>
+      <a class="nav-tab" href="#sequence">Sequence Diagram</a>
+      <a class="nav-tab" href="#state">State Diagram</a>
+      <a class="nav-tab" href="#activity">Activity Diagram</a>
+      <a class="nav-tab" href="#answers">Model Answer Key</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="wrap">
+    <!-- 1. CLASS DIAGRAM -->
+    <section id="topic-class" class="topic sheet">
+      <h2>Class Diagram</h2>
+      <p class="lead">Shows the static structure of a system: classes, attributes, operations, visibility, and how objects relate through associations, aggregation, composition, generalization, and interfaces.</p>
+      <div class="chips">
+        <span class="chip"><b>Type:</b> Structural</span>
+        <span class="chip"><b>Used in:</b> Analysis and Design</span>
+        <span class="chip"><b>Maps to:</b> Source code</span>
       </div>
-    </aside>
 
-    <!-- Main Content -->
-    <main class="main">
-      <!-- Hero -->
-      <section id="overview" class="hero module-section">
-        <div class="hero-inner">
-          <div class="hero-kicker">Object-Oriented Software Engineering • 48 Slides</div>
-          <h1>Software Modeling – UML</h1>
-          <p>
-            A complete, interactive visual guide to Unified Modeling Language (UML) — from Use Cases and Package architectures to Class relationships, Sequence interactions, State machines, and concurrent Activity flows.
-          </p>
-          <div class="hero-meta">
-            <span class="meta-pill">📘 Lethbridge &amp; Laganière (2005)</span>
-            <span class="meta-pill">🧩 7 Core Diagram Families</span>
-            <span class="meta-pill">⚡ Interactive Simulators &amp; Quiz</span>
+      <div class="sub">
+        <a class="sub-tab" data-pane="theory" href="#class">📘 Theory</a>
+        <a class="sub-tab" data-pane="diagram" href="#class/diagram">📐 Diagram</a>
+        <a class="sub-tab" data-pane="example" href="#class/example">✏️ Example</a>
+      </div>
+
+      <!-- Class Theory -->
+      <div class="pane" data-pane="theory">
+        <details open>
+          <summary>1. What is a class diagram?</summary>
+          <div class="acc-body">
+            <p>A class diagram models the <strong>static object-oriented structure</strong> of a system. It defines the types of objects (classes), their data (attributes), behaviour (operations), and the relationships among them.</p>
           </div>
-        </div>
-      </section>
-
-      <!-- Module 1: Use Case Diagrams -->
-      <section id="use-cases" class="module-section">
-        <div class="module-header">
-          <div>
-            <div class="module-tag">Module 01</div>
-            <h2>Use Case Diagrams &amp; Specifications</h2>
-          </div>
-          <span class="slide-ref">Slides 2 – 6</span>
-        </div>
-
-        <div class="card">
-          <h3>Anatomy of a Use Case Diagram (Mail Order System — Fig 4.6)</h3>
-          <p>
-            Use Case diagrams capture <strong>functional requirements</strong> by showing <em>actors</em> (external users or systems) and the <em>use cases</em> (goals/services) inside a <em>system boundary</em>.
-          </p>
-          <div class="diagram-box">
-            <svg viewBox="0 0 720 310" width="680" aria-label="Mail order system use case diagram">
-              <!-- System Boundary -->
-              <rect x="190" y="25" width="320" height="260" rx="6" fill="none" stroke="currentColor" stroke-width="2" />
-              <text x="350" y="48" text-anchor="middle" font-weight="700" font-size="14" fill="currentColor">Mail order system</text>
-
-              <!-- Customer Actor -->
-              <g stroke="currentColor" stroke-width="2" fill="none">
-                <circle cx="80" cy="120" r="14" />
-                <line x1="80" y1="134" x2="80" y2="174" />
-                <line x1="56" y1="148" x2="104" y2="148" />
-                <line x1="80" y1="174" x2="62" y2="202" />
-                <line x1="80" y1="174" x2="98" y2="202" />
-              </g>
-              <text x="80" y="222" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Customer</text>
-
-              <!-- Shipping Company Actor -->
-              <g stroke="currentColor" stroke-width="2" fill="none">
-                <circle cx="620" cy="85" r="14" />
-                <line x1="620" y1="99" x2="620" y2="139" />
-                <line x1="596" y1="113" x2="644" y2="113" />
-                <line x1="620" y1="139" x2="602" y2="167" />
-                <line x1="620" y1="139" x2="638" y2="167" />
-              </g>
-              <text x="620" y="186" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Shipping Company</text>
-
-              <!-- Dispatcher Actor -->
-              <g stroke="currentColor" stroke-width="2" fill="none">
-                <circle cx="620" cy="215" r="14" />
-                <line x1="620" y1="229" x2="620" y2="262" />
-                <line x1="596" y1="242" x2="644" y2="242" />
-                <line x1="620" y1="262" x2="602" y2="288" />
-                <line x1="620" y1="262" x2="638" y2="288" />
-              </g>
-              <text x="620" y="304" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Dispatcher</text>
-
-              <!-- Use Cases -->
-              <g fill="var(--bg-muted)" stroke="var(--primary)" stroke-width="1.8">
-                <ellipse cx="285" cy="85" rx="64" ry="22" />
-                <ellipse cx="285" cy="140" rx="64" ry="22" />
-                <ellipse cx="285" cy="195" rx="64" ry="22" />
-                <ellipse cx="285" cy="250" rx="64" ry="22" />
-                <ellipse cx="435" cy="145" rx="58" ry="22" />
-              </g>
-              <g font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">
-                <text x="285" y="89">PlaceOrder</text>
-                <text x="285" y="144">CancelOrder</text>
-                <text x="285" y="199">CheckOrderStatus</text>
-                <text x="285" y="254">Send Catalog</text>
-                <text x="435" y="149">ShipProduct</text>
-              </g>
-
-              <!-- Communication Lines -->
-              <g stroke="currentColor" stroke-width="1.4" opacity="0.8">
-                <line x1="106" y1="148" x2="222" y2="88" />
-                <line x1="106" y1="154" x2="221" y2="140" />
-                <line x1="106" y1="160" x2="221" y2="195" />
-                <line x1="106" y1="168" x2="224" y2="245" />
-                <line x1="493" y1="140" x2="594" y2="115" />
-                <line x1="493" y1="152" x2="594" y2="235" />
-              </g>
-            </svg>
-            <div class="diagram-caption">Figure 4.6 — System boundary, actors, use cases, and communication relationships.</div>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <h3>Use Case Template (PayVAT — UC1)</h3>
-            <table class="uc-table">
-              <tr><th>Use case</th><td><strong>PayVAT</strong> (<code>ID: UC1</code>)</td></tr>
-              <tr><th>Actors</th><td>Company, Government</td></tr>
-              <tr><th>Preconditions</th><td>1. It is the end of a business quarter.</td></tr>
-              <tr><th>Flow of events</th><td>
-                1. Starts by the company at the end of a business quarter.<br />
-                2. The system determines the amount of Value Added Tax (VAT) owed to the Government.<br />
-                3. The system sends an electronic payment to the Government.
-              </td></tr>
-              <tr><th>Postconditions</th><td>1. The Government receives the correct amount of VAT.</td></tr>
-            </table>
-          </div>
-
-          <div class="card">
-            <h3>Branching &amp; Loops in Use Cases</h3>
-            <p><strong>Two Ways of Branching (Slide 5):</strong></p>
-            <ul>
-              <li><strong>Branch in Normal Process</strong> (<code>UC10 ManageBasket</code>, <code>UC11 DisplayBasket</code>): Inline <code>If ...</code> conditions (e.g., if Customer selects "delete item" vs types new quantity, or if basket is empty → terminate).</li>
-              <li><strong>Alternative Flow</strong> (<code>UC11 DisplayBasket</code>): Exceptional or optional paths that can occur at any time (e.g., leaving the basket screen or leaving the system).</li>
-            </ul>
-            <p><strong>For &amp; While Loops (Slide 6, rare):</strong></p>
-            <ul>
-              <li><code>UC12 FindProduct</code>: <em>For each product found</em> → display thumbnail, summary, price; <em>Else</em> → inform Customer no match found.</li>
-              <li><code>UC13 ShowCompanyDetails</code>: <em>While Customer is browsing</em> → play background music &amp; show banner ad.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Module 2: Package Diagrams -->
-      <section id="packages" class="module-section">
-        <div class="module-header">
-          <div>
-            <div class="module-tag">Module 02</div>
-            <h2>Package Diagrams</h2>
-          </div>
-          <span class="slide-ref">Slides 7 – 8</span>
-        </div>
-
-        <div class="card">
-          <h3>Logical Grouping &amp; Dependencies</h3>
-          <div class="grid-2" style="align-items:center;">
-            <div class="diagram-box" style="margin:0;">
-              <svg viewBox="0 0 360 300" width="320" aria-label="Package dependency diagram">
-                <!-- AddressBookView -->
-                <rect x="40" y="18" width="60" height="16" fill="var(--bg-muted)" stroke="currentColor" stroke-width="1.5" />
-                <rect x="40" y="34" width="170" height="52" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.8" />
-                <text x="125" y="54" text-anchor="middle" font-size="11" fill="currentColor">&lt;&lt;subsystem&gt;&gt;</text>
-                <text x="125" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">AddressBookView</text>
-
-                <!-- AddressBookControl -->
-                <rect x="40" y="114" width="60" height="16" fill="var(--bg-muted)" stroke="currentColor" stroke-width="1.5" />
-                <rect x="40" y="130" width="170" height="52" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.8" />
-                <text x="125" y="150" text-anchor="middle" font-size="11" fill="currentColor">&lt;&lt;subsystem&gt;&gt;</text>
-                <text x="125" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">AddressBookControl</text>
-
-                <!-- AddressBookModel -->
-                <rect x="40" y="210" width="60" height="16" fill="var(--bg-muted)" stroke="currentColor" stroke-width="1.5" />
-                <rect x="40" y="226" width="170" height="52" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.8" />
-                <text x="125" y="246" text-anchor="middle" font-size="11" fill="currentColor">&lt;&lt;subsystem&gt;&gt;</text>
-                <text x="125" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">AddressBookModel</text>
-
-                <!-- Dashed Dependency Arrows -->
-                <defs>
-                  <marker id="openArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-                    <path d="M1,1 L9,5 L1,9" fill="none" stroke="currentColor" stroke-width="1.6" />
-                  </marker>
-                </defs>
-                <g stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4" fill="none" marker-end="url(#openArrow)">
-                  <line x1="100" y1="86" x2="100" y2="128" />
-                  <line x1="150" y1="130" x2="150" y2="88" />
-                  <line x1="125" y1="182" x2="125" y2="224" />
-                  <polyline points="210,60 280,60 280,252 212,252" />
-                </g>
-              </svg>
-            </div>
-            <div>
-              <ul>
-                <li><strong>Packages</strong> logically group other UML elements (packages, classes, etc.) into cohesive subsystems.</li>
-                <li>A <strong>dependency</strong> (<code>A - - -&gt; B</code>) means <strong>A</strong> relies on functionality provided by <strong>B</strong>.</li>
-                <li><strong>Impact rule:</strong> Changing <strong>B</strong> may affect <strong>A</strong> (e.g., changing <code>AddressBookModel</code> can impact both <code>AddressBookControl</code> and <code>AddressBookView</code>).</li>
-              </ul>
+        </details>
+        <details>
+          <summary>2. Notation of a class &amp; visibility</summary>
+          <div class="acc-body">
+            <p>A class is drawn as a 3-compartment rectangle: <strong>Name</strong> (top, italic if <em>abstract</em>), <strong>Attributes</strong> (middle), and <strong>Operations</strong> (bottom, e.g. <code>operationName(param: Type): returnType</code>).</p>
+            <div class="tw">
+              <table>
+                <thead><tr><th>Symbol</th><th>Visibility</th><th>Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td><code>+</code></td><td>Public</td><td>Accessible from any class (e.g. <code>+ getArea(): int</code>)</td></tr>
+                  <tr><td><code>-</code></td><td>Private</td><td>Accessible only inside this class (e.g. <code>- height: int</code>)</td></tr>
+                  <tr><td><code>#</code></td><td>Protected</td><td>Accessible to this class and its subclasses</td></tr>
+                  <tr><td><code>~</code></td><td>Package</td><td>Accessible to classes in the same package</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- Module 3: Class Diagrams -->
-      <section id="classes" class="module-section">
-        <div class="module-header">
-          <div>
-            <div class="module-tag">Module 03</div>
-            <h2>Class Diagrams &amp; Relationships</h2>
+        </details>
+        <details>
+          <summary>3. Relationships (Association, Aggregation, Composition, Generalization, Interface)</summary>
+          <div class="acc-body">
+            <div class="tw">
+              <table>
+                <thead><tr><th>Relationship</th><th>Notation</th><th>Meaning &amp; Lifetime</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Association</strong></td><td>Plain line (optional arrow <code>---&gt;</code>)</td><td>General collaboration ("uses / knows"). Bi-directional by default; arrow limits navigation (e.g. <code>Day 1 ---&gt; * Note</code>).</td></tr>
+                  <tr><td><strong>Reflexive Association</strong></td><td>Line from class to itself</td><td>Objects of the same class relate (e.g. <code>Course</code> has <code>prerequisite</code> / <code>successor</code>).</td></tr>
+                  <tr><td><strong>Aggregation</strong></td><td>Hollow diamond (<code>◇───</code>) at whole</td><td>Weak "part-whole" (<code>isPartOf</code>). Parts <strong>may be shared</strong> and have independent lifetimes (<code>Order ◇── Address</code>).</td></tr>
+                  <tr><td><strong>Composition</strong></td><td>Filled diamond (<code>◆───</code>) at whole</td><td>Strong "part-whole". Parts <strong>cannot be shared</strong>, are created by the whole, and vanish with it (<code>Building ◆── Room</code>).</td></tr>
+                  <tr><td><strong>Generalization</strong></td><td>Hollow triangle (<code>◁───</code>) at superclass</td><td>Inheritance/specialization with optional <em>discriminator</em> (e.g. <code>Animal</code> by <code>habitat</code> → <code>AquaticAnimal</code> / <code>LandAnimal</code>).</td></tr>
+                  <tr><td><strong>Interface Realization</strong></td><td>Dashed line + hollow triangle (or lollipop)</td><td>Behavioral contract realized by unrelated classes (e.g. <code>Employee</code> and <code>ATM</code> both realize <code>&lt;&lt;interface&gt;&gt; Cashier</code>).</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-          <span class="slide-ref">Slides 9 – 20</span>
-        </div>
-
-        <div class="card">
-          <h3>Class Box Notation &amp; Visibility</h3>
-          <p>
-            A class can be shown at increasing levels of detail — from name-only to full attributes, operations, visibility (<code>-</code> private, <code>+</code> public), parameters, and return types:
-          </p>
-          <div class="callout">
-            <code>operationName(parameterName: parameterType ...): returnType</code> &nbsp;— e.g., <code>+ getArea(): int</code>, <code>+ resize(int, int)</code>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <h3>Associations &amp; Multiplicity (Slides 11–14)</h3>
-            <p>Shows how instances (objects) of two classes relate and collaborate:</p>
+        </details>
+        <details>
+          <summary>4. Multiplicity</summary>
+          <div class="acc-body">
             <ul>
-              <li><code>Employee * —— 1 Company</code> (<code>worksFor</code>)</li>
-              <li><code>AdministrativeAssistant * —— 1..* Manager</code> (role: <code>supervisor</code>)</li>
-              <li><code>Company 1 —— 1 BoardOfDirectors</code></li>
-              <li><code>Office 0..1 —— * Employee</code> (<code>allocatedTo ▶</code>)</li>
-              <li><code>Person 0,3..8 —— * BoardOfDirectors</code> (role: <code>boardMember</code>)</li>
-              <li><strong>Reflexive:</strong> <code>Course</code> relates to itself (<code>successor</code> / <code>prerequisite</code>, <code>isMutuallyExclusiveWith</code>).</li>
-              <li><strong>Directionality:</strong> Bi-directional by default; <code>Day 1 ---&gt; * Note</code> restricts navigation so <code>Day</code> refers to <code>Note</code>.</li>
+              <li><code>1</code> — Exactly one (e.g. <code>Company 1 ── 1 BoardOfDirectors</code>)</li>
+              <li><code>0..1</code> — Zero or one (optional, e.g. <code>Office 0..1 ── * Employee</code>)</li>
+              <li><code>*</code> or <code>0..*</code> — Zero or more</li>
+              <li><code>1..*</code> — One or more (e.g. <code>AdministrativeAssistant * ── 1..* Manager</code>)</li>
+              <li><code>0, 3..8</code> — Zero, or between 3 and 8 (e.g. <code>Person 0,3..8 ── * BoardOfDirectors</code>)</li>
             </ul>
           </div>
-
-          <div class="card">
-            <h3>Generalization &amp; Interfaces (Slides 19–20)</h3>
-            <ul>
-              <li><strong>Generalization:</strong> Specializing a superclass into subclasses (implemented via inheritance/extension). A labeled <em>discriminator</em> describes the criteria (e.g., <code>Animal</code> split by <code>habitat</code> → <code>AquaticAnimal</code> / <code>LandAnimal</code>, or by <code>typeOfFood</code> → <code>Carnivore</code> / <code>Herbivore</code>).</li>
-              <li><strong>Interfaces:</strong> Define a visible behavioral contract (<code>&lt;&lt;interface&gt;&gt; Cashier</code> with <code>withdraw</code>, <code>deposit</code>). Conceptually unrelated classes (<code>Person → Employee</code> vs <code>Machine → ATM</code>) can realize the same interface and play the same role.</li>
-            </ul>
+        </details>
+        <details>
+          <summary>5. How to draw it</summary>
+          <div class="acc-body">
+            <ol class="steps">
+              <li>Identify domain nouns as candidate classes and list key attributes/operations.</li>
+              <li>Connect collaborating classes with associations, roles, and multiplicities.</li>
+              <li>Refine whole-part links into <strong>Aggregation</strong> (shared) or <strong>Composition</strong> (exclusive).</li>
+              <li>Extract common superclasses (Generalization) and shared contracts (Interfaces).</li>
+            </ol>
           </div>
-        </div>
+        </details>
+      </div>
 
-        <!-- Aggregation vs Composition Interactive Tabs -->
-        <div class="card" data-tab-group="agg-comp">
-          <h3>Aggregation vs. Composition (Slides 15–18)</h3>
-          <div class="tab-bar">
-            <button class="tab-btn active" data-tab="agg">◇ Aggregation (Shared Parts)</button>
-            <button class="tab-btn" data-tab="comp">◆ Composition (Exclusive Ownership)</button>
-          </div>
-
-          <div class="tab-panel active" data-panel="agg">
-            <p>
-              <strong>Aggregation</strong> (hollow diamond ◇) represents a <code>part-whole</code> (<code>isPartOf</code>) relationship where <strong>parts may be shared</strong> among different assemblies/aggregates.
-            </p>
-            <pre class="code-block"><span class="kw">class</span> <span class="tp">Order</span> {
-    <span class="kw">private</span> <span class="tp">Address</span> addr;
-    <span class="kw">public</span> Order(<span class="tp">Address</span> a) {
-        addr = a;
-    }
-}
-
-<span class="kw">main</span>() {
-    <span class="tp">Address</span> a = <span class="kw">new</span> <span class="tp">Address</span>();
-    <span class="cm">// two orders with a shared address</span>
-    <span class="tp">Order</span> o1 = <span class="kw">new</span> <span class="tp">Order</span>(a);
-    <span class="tp">Order</span> o2 = <span class="kw">new</span> <span class="tp">Order</span>(a);
-}</pre>
-          </div>
-
-          <div class="tab-panel" data-panel="comp">
-            <p>
-              <strong>Composition</strong> (filled diamond ◆) is a strong aggregation where <strong>parts cannot be shared</strong>. The "whole" creates the "parts" itself and provides <strong>no getters/setters</strong> to expose references.
-            </p>
-            <pre class="code-block"><span class="kw">class</span> <span class="tp">Building</span> {
-    <span class="kw">private</span> <span class="tp">Room</span> livingRoom;
-    <span class="kw">public</span> Building() {
-        <span class="cm">// creates its own rooms</span>
-        livingRoom = <span class="kw">new</span> <span class="tp">Room</span>();
-    }
-    <span class="cm">// buildings can't share references to the same rooms via getters/setters</span>
-}
-
-<span class="kw">main</span>() {
-    <span class="tp">Building</span> b1 = <span class="kw">new</span> <span class="tp">Building</span>();
-    <span class="tp">Building</span> b2 = <span class="kw">new</span> <span class="tp">Building</span>();
-}</pre>
-          </div>
-        </div>
-      </section>
-
-      <!-- Module 4: Sequence Diagrams -->
-      <section id="sequence" class="module-section">
-        <div class="module-header">
-          <div>
-            <div class="module-tag">Module 04</div>
-            <h2>Sequence Diagrams</h2>
-          </div>
-          <span class="slide-ref">Slides 21 – 27</span>
-        </div>
-
-        <div class="card">
-          <h3>Interactive Sequence Stepper: <code>opt [hasPrerequisite]</code> (Slide 25)</h3>
-          <p>
-            A class diagram does not show <em>how</em> objects collaborate over time. Sequence diagrams model lifelines, activation bars (method execution), object creation, and combined fragments like <code>opt</code>, <code>alt</code>, and <code>loop</code>.
-          </p>
-          <div class="diagram-box">
-            <svg viewBox="0 0 740 315" width="700" aria-label="Sequence diagram for course registration">
+      <!-- Class Diagram Interactive -->
+      <div class="pane" data-pane="diagram" hidden>
+        <div class="fig-card">
+          <h3>Interactive Class Relationships Explorer (Click any box)</h3>
+          <div class="fig">
+            <svg viewBox="0 0 740 310" width="700" aria-label="Interactive class diagram">
               <defs>
-                <marker id="solidArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-                  <path d="M1,1 L9,5 L1,9 Z" fill="currentColor" />
+                <marker id="inh" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+                  <polygon points="0,0 10,6 0,12" fill="var(--fig)" stroke="currentColor" stroke-width="1.5" />
                 </marker>
-                <marker id="retArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-                  <path d="M1,1 L9,5 L1,9" fill="none" stroke="currentColor" stroke-width="1.6" />
+                <marker id="nav" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                  <path d="M1,1 L9,5 L1,9" fill="none" stroke="currentColor" stroke-width="1.5" />
                 </marker>
               </defs>
 
-              <!-- Lifelines -->
-              <g font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">
-                <rect x="30" y="14" width="76" height="28" fill="var(--bg-muted)" stroke="currentColor" />
-                <text x="68" y="32" text-decoration="underline">:GUI</text>
-                <line x1="68" y1="42" x2="68" y2="302" stroke="currentColor" stroke-dasharray="5 4" />
-
-                <rect x="165" y="14" width="120" height="28" fill="var(--bg-muted)" stroke="currentColor" />
-                <text x="225" y="32" text-decoration="underline">:CourseSection</text>
-                <line x1="225" y1="42" x2="225" y2="302" stroke="currentColor" stroke-dasharray="5 4" />
-
-                <rect x="330" y="160" width="110" height="28" fill="var(--bg-muted)" stroke="currentColor" data-seq-step="4" />
-                <text x="385" y="178" text-decoration="underline" data-seq-step="4">:Registration</text>
-                <line x1="385" y1="188" x2="385" y2="275" stroke="currentColor" stroke-dasharray="5 4" data-seq-step="4" />
-
-                <rect x="475" y="14" width="125" height="28" fill="var(--bg-muted)" stroke="currentColor" />
-                <text x="537" y="32" text-decoration="underline">aStudent: Student</text>
-                <line x1="537" y1="42" x2="537" y2="302" stroke="currentColor" stroke-dasharray="5 4" />
-
-                <rect x="632" y="14" width="84" height="28" fill="var(--bg-muted)" stroke="currentColor" />
-                <text x="674" y="32" text-decoration="underline">:Course</text>
-                <line x1="674" y1="42" x2="674" y2="302" stroke="currentColor" stroke-dasharray="5 4" />
+              <!-- Company ◆── Branch -->
+              <g class="pick" data-title="Company" data-role="Whole class in a Composition relationship with Branch." data-provides="- name : String, - regNo : String, + addBranch(b)" data-requires="1..* Branch (Composition), 1 Address">
+                <rect class="box-node" x="25" y="25" width="145" height="68" rx="4" />
+                <text x="97" y="45" text-anchor="middle" font-weight="700" font-size="13" fill="currentColor">Company</text>
+                <line x1="25" y1="53" x2="170" y2="53" stroke="currentColor" />
+                <text x="33" y="69" font-size="11" fill="currentColor">- name : String</text>
+                <text x="33" y="84" font-size="11" fill="currentColor">+ addBranch(b)</text>
               </g>
 
-              <!-- Activation Bars -->
-              <rect x="62" y="55" width="12" height="232" fill="var(--bg-elevated)" stroke="currentColor" />
-              <rect x="219" y="64" width="12" height="205" fill="var(--primary-soft)" stroke="var(--primary)" data-seq-step="1" />
-              <rect x="668" y="84" width="12" height="22" fill="var(--bg-muted)" stroke="currentColor" data-seq-step="2" />
-              <rect x="531" y="114" width="12" height="22" fill="var(--bg-muted)" stroke="currentColor" data-seq-step="3" />
-              <rect x="379" y="188" width="12" height="62" fill="var(--success-soft)" stroke="var(--success)" data-seq-step="4" />
-              <rect x="531" y="210" width="12" height="20" fill="var(--bg-muted)" stroke="currentColor" data-seq-step="5" />
-
-              <!-- opt Frame -->
-              <g data-seq-step="4">
-                <rect x="140" y="146" width="440" height="114" fill="none" stroke="var(--accent)" stroke-width="1.6" />
-                <polygon points="140,146 184,146 184,162 174,168 140,168" fill="var(--bg-muted)" stroke="var(--accent)" />
-                <text x="150" y="161" font-size="11" font-weight="700" fill="currentColor">opt</text>
-                <text x="150" y="183" font-size="11" fill="var(--accent)">[hasPrerequisite]</text>
+              <g class="pick" data-title="Branch" data-role="Part of Company (Composition), and Whole for Employee (Aggregation)." data-provides="- branchId : int, - name : String, + getEmployees()" data-requires="1 Company (exclusive), 0..* Employee (shared)">
+                <rect class="box-node" x="25" y="155" width="145" height="68" rx="4" />
+                <text x="97" y="175" text-anchor="middle" font-weight="700" font-size="13" fill="currentColor">Branch</text>
+                <line x1="25" y1="183" x2="170" y2="183" stroke="currentColor" />
+                <text x="33" y="199" font-size="11" fill="currentColor">- branchId : int</text>
+                <text x="33" y="214" font-size="11" fill="currentColor">+ getEmployees()</text>
               </g>
 
-              <!-- Messages -->
-              <g font-size="11" fill="currentColor">
-                <!-- 1 -->
-                <g data-seq-step="1">
-                  <line x1="74" y1="68" x2="217" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#solidArrow)" />
-                  <text x="145" y="62" text-anchor="middle">requestToRegister(aStudent)</text>
-                </g>
-                <!-- 2 -->
-                <g data-seq-step="2">
-                  <line x1="231" y1="88" x2="666" y2="88" stroke="currentColor" stroke-width="1.5" marker-end="url(#solidArrow)" />
-                  <text x="588" y="82" text-anchor="middle">prereq := getPrerequisite</text>
-                </g>
-                <!-- 3 -->
-                <g data-seq-step="3">
-                  <line x1="231" y1="118" x2="529" y2="118" stroke="currentColor" stroke-width="1.5" marker-end="url(#solidArrow)" />
-                  <text x="415" y="112" text-anchor="middle">hasPrerequisite := hasPassedCourse(prereq)</text>
-                </g>
-                <!-- 4 -->
-                <g data-seq-step="4">
-                  <line x1="231" y1="174" x2="328" y2="174" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#retArrow)" />
-                  <text x="280" y="168" text-anchor="middle">create</text>
-                </g>
-                <!-- 5 -->
-                <g data-seq-step="5">
-                  <line x1="391" y1="214" x2="529" y2="214" stroke="currentColor" stroke-width="1.5" marker-end="url(#solidArrow)" />
-                  <text x="460" y="208" text-anchor="middle">addToSchedule</text>
-                  <line x1="379" y1="242" x2="233" y2="242" stroke="currentColor" stroke-width="1.5" marker-end="url(#solidArrow)" />
-                  <text x="306" y="236" text-anchor="middle">addToRegistrationList</text>
-                </g>
-                <!-- 6 -->
-                <g data-seq-step="6">
-                  <line x1="219" y1="268" x2="76" y2="268" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#retArrow)" />
-                </g>
+              <!-- Filled Diamond (Composition) -->
+              <polygon points="97,93 103,103 97,113 91,103" fill="currentColor" stroke="currentColor" />
+              <line x1="97" y1="113" x2="97" y2="155" stroke="currentColor" stroke-width="1.6" />
+              <text x="106" y="112" font-size="11" fill="currentColor">1</text>
+              <text x="106" y="148" font-size="11" fill="currentColor">1..*</text>
+
+              <!-- Employee (abstract) -->
+              <g class="pick" data-title="Employee (abstract)" data-role="Abstract superclass generalized into Manager and Developer; realizes Payable." data-provides="- empId : int, - name : String, + calculatePay()" data-requires="Payable interface, 1 Address">
+                <rect class="box-node" x="285" y="145" width="155" height="78" rx="4" />
+                <text x="362" y="162" text-anchor="middle" font-size="10" fill="currentColor">&lt;&lt;abstract&gt;&gt;</text>
+                <text x="362" y="176" text-anchor="middle" font-weight="700" font-style="italic" font-size="13" fill="currentColor">Employee</text>
+                <line x1="285" y1="183" x2="440" y2="183" stroke="currentColor" />
+                <text x="293" y="199" font-size="11" fill="currentColor">- empId : int</text>
+                <text x="293" y="214" font-size="11" fill="currentColor">+ calculatePay()</text>
+              </g>
+
+              <!-- Hollow Diamond (Aggregation) -->
+              <polygon points="170,189 180,183 190,189 180,195" fill="var(--fig)" stroke="currentColor" stroke-width="1.5" />
+              <line x1="190" y1="189" x2="285" y2="189" stroke="currentColor" stroke-width="1.6" />
+              <text x="186" y="178" font-size="11" fill="currentColor">1</text>
+              <text x="256" y="178" font-size="11" fill="currentColor">0..*</text>
+              <text x="235" y="205" text-anchor="middle" font-size="11" fill="currentColor">employs</text>
+
+              <!-- Address -->
+              <g class="pick" data-title="Address" data-role="Shared value/entity class associated with Company, Branch, and Employee." data-provides="- street, - city, - postCode, - country" data-requires="Navigated to from Company/Employee (1)">
+                <rect class="box-node" x="545" y="25" width="155" height="68" rx="4" />
+                <text x="622" y="45" text-anchor="middle" font-weight="700" font-size="13" fill="currentColor">Address</text>
+                <line x1="545" y1="53" x2="700" y2="53" stroke="currentColor" />
+                <text x="553" y="69" font-size="11" fill="currentColor">- street : String</text>
+                <text x="553" y="84" font-size="11" fill="currentColor">- city : String</text>
+              </g>
+              <line x1="170" y1="50" x2="543" y2="50" stroke="currentColor" stroke-width="1.5" marker-end="url(#nav)" />
+              <text x="355" y="43" text-anchor="middle" font-size="11" fill="currentColor">located at (1)</text>
+              <polyline points="362,145 362,72 543,72" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#nav)" />
+              <text x="455" y="66" text-anchor="middle" font-size="11" fill="currentColor">lives at (* → 1)</text>
+
+              <!-- Payable Interface -->
+              <g class="pick" data-title="&lt;&lt;interface&gt;&gt; Payable" data-role="Contract guaranteeing payroll calculation independent of concrete class." data-provides="+ calculatePay()" data-requires="Realized by Employee">
+                <rect class="box-node" x="545" y="150" width="155" height="66" rx="4" />
+                <text x="622" y="167" text-anchor="middle" font-size="10" fill="currentColor">&lt;&lt;interface&gt;&gt;</text>
+                <text x="622" y="181" text-anchor="middle" font-weight="700" font-size="13" fill="currentColor">Payable</text>
+                <line x1="545" y1="188" x2="700" y2="188" stroke="currentColor" />
+                <text x="553" y="205" font-size="11" fill="currentColor">+ calculatePay()</text>
+              </g>
+              <line x1="440" y1="183" x2="542" y2="183" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#inh)" />
+
+              <!-- Manager & Developer -->
+              <g class="pick" data-title="Manager" data-role="Concrete subclass of Employee adding bonus and leave approval." data-provides="- bonus : double, + approveLeave()" data-requires="Extends Employee">
+                <rect class="box-node" x="215" y="252" width="135" height="46" rx="4" />
+                <text x="282" y="271" text-anchor="middle" font-weight="700" font-size="12" fill="currentColor">Manager</text>
+                <text x="282" y="288" text-anchor="middle" font-size="11" fill="currentColor">+ approveLeave()</text>
+              </g>
+              <g class="pick" data-title="Developer" data-role="Concrete subclass of Employee adding primary language and coding." data-provides="- language : String, + writeCode()" data-requires="Extends Employee">
+                <rect class="box-node" x="378" y="252" width="135" height="46" rx="4" />
+                <text x="445" y="271" text-anchor="middle" font-weight="700" font-size="12" fill="currentColor">Developer</text>
+                <text x="445" y="288" text-anchor="middle" font-size="11" fill="currentColor">+ writeCode()</text>
+              </g>
+              <polyline points="282,252 282,238 445,238 445,252" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <line x1="362" y1="238" x2="362" y2="226" stroke="currentColor" stroke-width="1.5" marker-end="url(#inh)" />
+            </svg>
+          </div>
+          <div class="fig-cap">Filled diamond = Composition · Hollow diamond = Aggregation · Hollow triangle = Generalization / Realization</div>
+          <div class="info-box">
+            <h4>Click any class or interface above</h4>
+            <p style="margin:0;">Select a node in the SVG diagram to inspect its attributes, operations, and relationships.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Class Example & Quiz -->
+      <div class="pane" data-pane="example" hidden>
+        <div class="two">
+          <div class="card">
+            <h3>Aggregation in Java (Shared Part)</h3>
+            <pre><code>class Order {
+  private Address addr;
+  public Order(Address a) {
+    addr = a; // passed in, shared
+  }
+}
+
+main() {
+  Address a = new Address();
+  Order o1 = new Order(a);
+  Order o2 = new Order(a);
+}</code></pre>
+          </div>
+          <div class="card">
+            <h3>Composition in Java (Exclusive Part)</h3>
+            <pre><code>class Building {
+  private Room livingRoom;
+  public Building() {
+    // created inside whole; no getters
+    livingRoom = new Room();
+  }
+}
+
+main() {
+  Building b1 = new Building();
+  Building b2 = new Building();
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="card" data-quiz>
+          <h3>Quick Quiz — Class Diagrams</h3>
+          <fieldset class="q" data-ans="b">
+            <legend>1. Which diamond denotes Composition (exclusive ownership)?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="cq1" value="a" /> Hollow diamond (◇)</label>
+              <label><input type="radio" name="cq1" value="b" /> Filled diamond (◆)</label>
+              <label><input type="radio" name="cq1" value="c" /> Hollow triangle (◁)</label>
+            </div>
+            <div class="why">Composition uses a filled diamond (◆) because the part's lifetime depends on the whole.</div>
+          </fieldset>
+          <fieldset class="q" data-ans="a">
+            <legend>2. What does <code>Day 1 ---&gt; * Note</code> indicate?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="cq2" value="a" /> Uni-directional navigation: Day objects refer to Note objects</label>
+              <label><input type="radio" name="cq2" value="b" /> Note inherits from Day</label>
+              <label><input type="radio" name="cq2" value="c" /> Day is destroyed when Note is deleted</label>
+            </div>
+            <div class="why">Associations are bi-directional by default; an arrow restricts navigation direction.</div>
+          </fieldset>
+          <fieldset class="q" data-ans="c">
+            <legend>3. Why can both Employee and ATM realize &lt;&lt;interface&gt;&gt; Cashier?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="cq3" value="a" /> Because ATM inherits from Person</label>
+              <label><input type="radio" name="cq3" value="b" /> Because interfaces define private fields</label>
+              <label><input type="radio" name="cq3" value="c" /> Because an interface specifies a visible behavioral contract independent of inheritance</label>
+            </div>
+            <div class="why">Conceptually unrelated classes (machines vs people) can play the same role via an interface.</div>
+          </fieldset>
+          <div class="btn-row">
+            <button type="button" data-quiz-check>Check answers</button>
+            <button type="button" class="alt" data-quiz-reset>Reset</button>
+            <span class="score-pill"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. USE CASE DIAGRAM -->
+    <section id="topic-usecase" class="topic sheet" hidden>
+      <h2>Use Case Diagram</h2>
+      <p class="lead">Captures functional requirements from the user's point of view — showing actors, use cases inside a system boundary, and include, extend, or generalization relationships.</p>
+      <div class="chips">
+        <span class="chip"><b>Type:</b> Behavioural</span>
+        <span class="chip"><b>Used in:</b> Requirements</span>
+        <span class="chip"><b>Maps to:</b> Test scenarios</span>
+      </div>
+
+      <div class="sub">
+        <a class="sub-tab" data-pane="theory" href="#usecase">📘 Theory</a>
+        <a class="sub-tab" data-pane="diagram" href="#usecase/diagram">📐 Diagram</a>
+        <a class="sub-tab" data-pane="example" href="#usecase/example">✏️ Example</a>
+      </div>
+
+      <div class="pane" data-pane="theory">
+        <details open>
+          <summary>1. What is a use case diagram?</summary>
+          <div class="acc-body">
+            <p>A use case diagram captures <strong>what</strong> a system should do without describing <strong>how</strong>. It defines system scope and gives developers, clients, and testers a shared view.</p>
+          </div>
+        </details>
+        <details>
+          <summary>2. Elements (Actor, Use Case, System Boundary)</summary>
+          <div class="acc-body">
+            <div class="tw">
+              <table>
+                <thead><tr><th>Element</th><th>Notation</th><th>Role</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Actor</strong></td><td>Stick figure</td><td>External entity (person, external system, or device) outside the boundary. Primary actors initiate; secondary actors support.</td></tr>
+                  <tr><td><strong>Use Case</strong></td><td>Ellipse</td><td>One unit of functionality delivering an observable, valuable result (named with a verb phrase).</td></tr>
+                  <tr><td><strong>System Boundary</strong></td><td>Rectangle</td><td>Encloses all use cases belonging to the system; actors stay outside.</td></tr>
+                  <tr><td><strong>Association</strong></td><td>Solid line</td><td>Communication link between an actor and a use case.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>3. Include, Extend &amp; Generalization</summary>
+          <div class="acc-body">
+            <div class="tw">
+              <table>
+                <thead><tr><th>Relationship</th><th>Rule of Thumb</th><th>Example</th></tr></thead>
+                <tbody>
+                  <tr><td><code>&lt;&lt;include&gt;&gt;</code></td><td>Mandatory / reusable part of normal flow; base use case is incomplete without it.</td><td><code>Open by Browsing</code> includes <code>Display Folder Contents</code></td></tr>
+                  <tr><td><code>&lt;&lt;extend&gt;&gt;</code></td><td>Optional or exceptional branching flow under a condition; base use case is complete without it.</td><td><code>Show File-Not-Found Message</code> extends <code>Open File</code> <code>[file not found]</code></td></tr>
+                  <tr><td><strong>Generalization</strong></td><td>Specialized use case/actor inherits from a general one (hollow triangle points to general).</td><td><code>Open by Typing Name</code> &amp; <code>Open by Browsing</code> specialize <code>Open File</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>4. Branching &amp; Loops in Use Case Specifications</summary>
+          <div class="acc-body">
+            <p><strong>Branching in two ways:</strong> inline <code>If</code> branches in the normal flow (<code>UC10 ManageBasket</code>) vs. <code>Alternative flow</code> sections for exceptional/optional exits (<code>UC11 DisplayBasket</code>).</p>
+            <p><strong>Loops (rare):</strong> <code>For each</code> (<code>UC12 FindProduct</code>) and <code>While</code> (<code>UC13 ShowCompanyDetails</code>).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="pane" data-pane="diagram" hidden>
+        <div class="fig-card">
+          <h3>Interactive Use Case Diagram: File Application (Click any node)</h3>
+          <div class="fig">
+            <svg viewBox="0 0 700 290" width="660" aria-label="Interactive use case diagram">
+              <defs>
+                <marker id="ucArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                  <path d="M1,1 L9,5 L1,9" fill="none" stroke="currentColor" stroke-width="1.5" />
+                </marker>
+                <marker id="ucGen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+                  <polygon points="0,0 10,6 0,12" fill="var(--fig)" stroke="currentColor" stroke-width="1.5" />
+                </marker>
+              </defs>
+              <rect x="165" y="18" width="510" height="255" rx="6" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <text x="420" y="38" text-anchor="middle" font-weight="700" font-size="13" fill="currentColor">File Application</text>
+
+              <!-- Actor -->
+              <g class="pick" data-title="Actor: User" data-role="Primary actor initiating file-opening workflows outside the system boundary." data-provides="Initiates Open File" data-requires="System boundary interaction">
+                <rect class="box-node" x="30" y="95" width="90" height="105" rx="8" opacity="0.2" />
+                <circle cx="75" cy="118" r="12" fill="none" stroke="currentColor" stroke-width="2" />
+                <line x1="75" y1="130" x2="75" y2="162" stroke="currentColor" stroke-width="2" />
+                <line x1="55" y1="142" x2="95" y2="142" stroke="currentColor" stroke-width="2" />
+                <line x1="75" y1="162" x2="60" y2="184" stroke="currentColor" stroke-width="2" />
+                <line x1="75" y1="162" x2="90" y2="184" stroke="currentColor" stroke-width="2" />
+                <text x="75" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">User</text>
+              </g>
+
+              <!-- Open File -->
+              <g class="pick" data-title="Use Case: Open File (UC1)" data-role="General use case representing the user's primary goal." data-provides="Abstract file-open flow" data-requires="&lt;&lt;include&gt;&gt; Validate File Name">
+                <ellipse class="box-node" cx="315" cy="115" rx="70" ry="25" />
+                <text x="315" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Open File</text>
+              </g>
+              <line x1="115" y1="135" x2="246" y2="118" stroke="currentColor" stroke-width="1.5" />
+
+              <!-- Validate File Name -->
+              <g class="pick" data-title="Validate File Name" data-role="Included use case: always executed as part of Open File." data-provides="Validates path/name" data-requires="Included by Open File">
+                <ellipse class="box-node" cx="555" cy="68" rx="82" ry="23" />
+                <text x="555" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Validate File Name</text>
+              </g>
+              <line x1="382" y1="106" x2="476" y2="75" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ucArrow)" />
+              <text x="425" y="80" font-size="11" fill="currentColor">&lt;&lt;include&gt;&gt;</text>
+
+              <!-- Show File-Not-Found -->
+              <g class="pick" data-title="Show File-Not-Found Message" data-role="Extending use case: executes only when [file not found] condition occurs." data-provides="Error feedback" data-requires="Extends Open File">
+                <ellipse class="box-node" cx="565" cy="148" rx="92" ry="24" />
+                <text x="565" y="152" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">Show File-Not-Found</text>
+              </g>
+              <line x1="474" y1="142" x2="385" y2="122" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ucArrow)" />
+              <text x="430" y="148" font-size="10.5" fill="currentColor">&lt;&lt;extend&gt;&gt;</text>
+
+              <!-- Specializations -->
+              <g class="pick" data-title="Open by Typing Name (UC2)" data-role="Specialization of Open File where the user types a filename." data-provides="Text input flow" data-requires="Specializes Open File">
+                <ellipse class="box-node" cx="250" cy="222" rx="74" ry="24" />
+                <text x="250" y="226" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">Open by Typing Name</text>
+              </g>
+              <g class="pick" data-title="Open by Browsing (UC4)" data-role="Specialization of Open File where the user browses directories." data-provides="Directory browser" data-requires="Specializes Open File, &lt;&lt;include&gt;&gt; Display Folder Contents">
+                <ellipse class="box-node" cx="425" cy="222" rx="72" ry="24" />
+                <text x="425" y="226" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">Open by Browsing</text>
+              </g>
+              <g class="pick" data-title="Display Folder Contents (UC5)" data-role="Included by Open by Browsing to list files in a selected folder." data-provides="Directory listing" data-requires="Included by Open by Browsing">
+                <ellipse class="box-node" cx="595" cy="222" rx="72" ry="24" />
+                <text x="595" y="226" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">Display Folder Contents</text>
+              </g>
+              <line x1="265" y1="198" x2="300" y2="142" stroke="currentColor" stroke-width="1.5" marker-end="url(#ucGen)" />
+              <line x1="405" y1="198" x2="336" y2="141" stroke="currentColor" stroke-width="1.5" marker-end="url(#ucGen)" />
+              <line x1="497" y1="222" x2="521" y2="222" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ucArrow)" />
+            </svg>
+          </div>
+          <div class="info-box">
+            <h4>Click any actor or use case above</h4>
+            <p style="margin:0;">Inspect whether each use case is general, specialized, included, or extended.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="example" hidden>
+        <div class="card">
+          <h3>Use Case Specification: PayVAT (UC1 — Fig 4.8)</h3>
+          <div class="tw">
+            <table>
+              <tbody>
+                <tr><th>Use Case</th><td><strong>PayVAT</strong> (<code>ID: UC1</code>)</td></tr>
+                <tr><th>Actors</th><td>Company, Government</td></tr>
+                <tr><th>Preconditions</th><td>1. It is the end of a business quarter.</td></tr>
+                <tr><th>Flow of Events</th><td>1. Starts by the company at the end of a business quarter.<br />2. System determines Value Added Tax (VAT) owed to the Government.<br />3. System sends an electronic payment to the Government.</td></tr>
+                <tr><th>Postconditions</th><td>1. The Government receives the correct amount of VAT.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" data-quiz>
+          <h3>Quick Quiz — Use Case Diagrams</h3>
+          <fieldset class="q" data-ans="b">
+            <legend>1. When is &lt;&lt;include&gt;&gt; used instead of &lt;&lt;extend&gt;&gt;?</legend>
+            <div class="q-opts">
+              <label><input type="radio" name="uq1" value="a" /> For optional error-handling branches</label>
+              <label><input type="radio" name="uq1" value="b" /> For mandatory reusable behaviour in the normal flow</label>
+              <label><input type="radio" name="uq1" value="c" /> To connect an actor to a system boundary</label>
+            </div>
+            <div class="why">The base use case is incomplete without an included use case, whereas it is complete without an extending one.</div>
+          </fieldset>
+          <div class="btn-row">
+            <button type="button" data-quiz-check>Check answers</button>
+            <button type="button" class="alt" data-quiz-reset>Reset</button>
+            <span class="score-pill"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PACKAGE DIAGRAM -->
+    <section id="topic-package" class="topic sheet" hidden>
+      <h2>Package Diagram</h2>
+      <p class="lead">Organizes related model elements into cohesive namespaces and shows dependencies between subsystems so change impact is clear.</p>
+      <div class="chips">
+        <span class="chip"><b>Type:</b> Structural</span>
+        <span class="chip"><b>Used in:</b> Architecture</span>
+        <span class="chip"><b>Maps to:</b> Folders and namespaces</span>
+      </div>
+
+      <div class="sub">
+        <a class="sub-tab" data-pane="theory" href="#package">📘 Theory</a>
+        <a class="sub-tab" data-pane="diagram" href="#package/diagram">📐 Diagram</a>
+        <a class="sub-tab" data-pane="example" href="#package/example">✏️ Example</a>
+      </div>
+
+      <div class="pane" data-pane="theory">
+        <details open>
+          <summary>1. What is a package diagram?</summary>
+          <div class="acc-body">
+            <p>A package is a general-purpose grouping mechanism (drawn as a tabbed folder) that organizes classes, use cases, or sub-packages into a cohesive unit.</p>
+          </div>
+        </details>
+        <details>
+          <summary>2. Dependencies &amp; why changes spread</summary>
+          <div class="acc-body">
+            <p>A dashed arrow <code>Client - - -&gt; Supplier</code> means the client uses, imports, or references elements from the supplier. If the supplier renames a class/operation, changes a signature, or alters behaviour, the dependent package breaks and needs rework.</p>
+          </div>
+        </details>
+        <details>
+          <summary>3. Design rules</summary>
+          <div class="acc-body">
+            <p>Keep dependencies few, avoid cyclic dependencies, and depend on stable interfaces.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="pane" data-pane="diagram" hidden>
+        <div class="fig-card">
+          <h3>Interactive Package Diagram: AddressBook Subsystems (Click any package)</h3>
+          <div class="fig">
+            <svg viewBox="0 0 420 270" width="390" aria-label="Interactive package diagram">
+              <defs>
+                <marker id="pkgArr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                  <path d="M1,1 L9,5 L1,9" fill="none" stroke="currentColor" stroke-width="1.5" />
+                </marker>
+              </defs>
+              <g class="pick" data-title="&lt;&lt;subsystem&gt;&gt; AddressBookView" data-role="Presentation layer rendering UI views to the user." data-provides="UI Screens &amp; Forms" data-requires="Depends on AddressBookControl and AddressBookModel">
+                <rect x="45" y="14" width="60" height="14" fill="var(--box)" stroke="currentColor" />
+                <rect class="box-node" x="45" y="28" width="185" height="50" rx="3" />
+                <text x="137" y="48" text-anchor="middle" font-size="11" fill="currentColor">&lt;&lt;subsystem&gt;&gt;</text>
+                <text x="137" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">AddressBookView</text>
+              </g>
+              <g class="pick" data-title="&lt;&lt;subsystem&gt;&gt; AddressBookControl" data-role="Controller coordinating user actions between View and Model." data-provides="Event handling &amp; workflow" data-requires="Depends on AddressBookModel and updates AddressBookView">
+                <rect x="45" y="102" width="60" height="14" fill="var(--box)" stroke="currentColor" />
+                <rect class="box-node" x="45" y="116" width="185" height="50" rx="3" />
+                <text x="137" y="136" text-anchor="middle" font-size="11" fill="currentColor">&lt;&lt;subsystem&gt;&gt;</text>
+                <text x="137" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">AddressBookControl</text>
+              </g>
+              <g class="pick" data-title="&lt;&lt;subsystem&gt;&gt; AddressBookModel" data-role="Core domain data &amp; business logic. Changing this may affect View and Control." data-provides="Domain entities &amp; storage" data-requires="No outgoing dependencies (most stable)">
+                <rect x="45" y="190" width="60" height="14" fill="var(--box)" stroke="currentColor" />
+                <rect class="box-node" x="45" y="204" width="185" height="50" rx="3" />
+                <text x="137" y="224" text-anchor="middle" font-size="11" fill="currentColor">&lt;&lt;subsystem&gt;&gt;</text>
+                <text x="137" y="241" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">AddressBookModel</text>
+              </g>
+              <g stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#pkgArr)">
+                <line x1="115" y1="78" x2="115" y2="114" />
+                <line x1="165" y1="116" x2="165" y2="80" />
+                <line x1="137" y1="166" x2="137" y2="202" />
+                <polyline points="230,53 310,53 310,229 232,229" />
               </g>
             </svg>
           </div>
-          <div class="sim-controls">
-            <button id="seqPrev" class="btn">← Prev Step</button>
-            <button id="seqNext" class="btn btn-primary">Next Step →</button>
-            <button id="seqReset" class="btn">Reset</button>
-          </div>
-          <div id="seqStatus" class="sim-status"></div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <h3><code>[alt]</code> Alternative Flows (Slide 26)</h3>
-            <p>
-              Use an <code>alt</code> combined fragment with guard compartments (<code>[condition1]</code>, <code>[condition2]</code>, <code>[else]</code>) to model mutually exclusive interaction paths.
-            </p>
-          </div>
-          <div class="card">
-            <h3><code>loop</code> Iterative Interactions (Slide 27)</h3>
-            <p>
-              Use a <code>loop 0..numPurchases</code> frame when an object repeatedly messages collaborators — e.g., <code>:Bill</code> calling <code>getSubtotal()</code> on <code>:Purchase</code>, which calls <code>getUnitPrice()</code> on <code>:Item</code>.
-            </p>
+          <div class="info-box">
+            <h4>Click any subsystem package above</h4>
+            <p style="margin:0;">Inspect its architectural role and which packages are affected when it changes.</p>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- Module 5: Advanced Use Cases -->
-      <section id="advanced-uc" class="module-section">
-        <div class="module-header">
-          <div>
-            <div class="module-tag">Module 05</div>
-            <h2>Use Case Diagrams — Advanced Features</h2>
-          </div>
-          <span class="slide-ref">Slides 29 – 38</span>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <h3><span class="badge badge-purple">Generalization</span></h3>
-            <p>
-              <strong>Actor &amp; Use Case Specialization:</strong> <code>System Administrator</code> specializes <code>Ordinary User</code>. <code>Open file</code> (<code>UC1</code>) is generalized from <code>Open file by typing name</code> (<code>UC2</code>) and <code>Open file by browsing</code> (<code>UC4</code>), refining abstract step 3.
-            </p>
-          </div>
-          <div class="card">
-            <h3><span class="badge badge-amber">&lt;&lt;extend&gt;&gt;</span></h3>
-            <p>
-              Describes a <strong>branching / exceptional flow</strong> that is complex OR used in &gt;1 use cases and can stand alone. Example: <code>Attempt to open file that does not exist</code> (<code>UC3</code>) extends <code>UC2</code>.
-            </p>
-          </div>
-          <div class="card">
-            <h3><span class="badge badge-blue">&lt;&lt;include&gt;&gt;</span></h3>
-            <p>
-              Describes a <strong>part of the normal flow</strong> that is complex OR used in &gt;1 use cases and can stand alone. Example: <code>Open file by browsing</code> (<code>UC4</code>) includes <code>Browse for file</code> (<code>UC5</code>).
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Module 6: State Diagrams -->
-      <section id="state" class="module-section">
-        <div class="module-header">
-          <div>
-            <div class="module-tag">Module 06</div>
-            <h2>State Diagrams</h2>
-          </div>
-          <span class="slide-ref">Slides 39 – 44</span>
-        </div>
-
+      <div class="pane" data-pane="example" hidden>
         <div class="card">
-          <h3>States, Transitions &amp; Internal Behaviors</h3>
-          <ul>
-            <li><strong>Start State:</strong> Solid black circle (●). <strong>End State:</strong> Circle with a ring around it (◉). <strong>State:</strong> Rounded rectangle.</li>
-            <li><strong>Transition Label Syntax:</strong> <code>[trigger] [guard] / [action]</code> (occurs instantaneously in response to an event).</li>
-            <li><strong>State Behaviors (Slide 43):</strong> <code>entry/</code> (on entering state), <code>exit/</code> (on exiting state), and <code>do/</code> (<code>doActivity</code> running while inside the state, e.g., <code>MusicPlaying</code> → <code>do / play chosen selection</code>).</li>
-          </ul>
+          <h3>Example: Dependency Impact (UI → Business)</h3>
+          <p>If a <code>UI</code> package depends on a <code>Business</code> package and <code>Business</code> renames <code>placeOrder()</code>, the <code>UI</code> package fails to compile and requires rework and retesting.</p>
         </div>
+      </div>
+    </section>
 
-        <div class="grid-2">
-          <!-- Tic-Tac-Toe Simulator -->
-          <div class="card">
-            <h3>Interactive: Tic-Tac-Toe State Machine (Slide 40)</h3>
-            <p>Step through the requirements automaton from <code>XTurn</code> to an end state:</p>
-            <div class="sim-controls">
-              <button class="btn" data-ttt-btn data-from="XTurn" data-to="OTurn">X plays → OTurn</button>
-              <button class="btn" data-ttt-btn data-from="OTurn" data-to="XTurn">O plays → XTurn</button>
-              <button class="btn" data-ttt-btn data-from="XTurn" data-to="XWin">XWin</button>
-              <button class="btn" data-ttt-btn data-from="OTurn" data-to="OWin">OWin</button>
-              <button class="btn" data-ttt-btn data-to="Tie">Tie</button>
-              <button id="tttReset" class="btn btn-primary">Reset</button>
+    <!-- 4. SEQUENCE DIAGRAM -->
+    <section id="topic-sequence" class="topic sheet" hidden>
+      <h2>Sequence Diagram</h2>
+      <p class="lead">Models dynamic object collaboration over time — showing lifelines, activation bars, synchronous/return messages, and opt/alt/loop combined fragments.</p>
+      <div class="chips">
+        <span class="chip"><b>Type:</b> Behavioural (interaction)</span>
+        <span class="chip"><b>Used in:</b> Design</span>
+        <span class="chip"><b>Maps to:</b> Method calls</span>
+      </div>
+
+      <div class="sub">
+        <a class="sub-tab" data-pane="theory" href="#sequence">📘 Theory</a>
+        <a class="sub-tab" data-pane="diagram" href="#sequence/diagram">📐 Diagram</a>
+        <a class="sub-tab" data-pane="example" href="#sequence/example">✏️ Example</a>
+      </div>
+
+      <div class="pane" data-pane="theory">
+        <details open>
+          <summary>1. Why sequence diagrams complement class diagrams</summary>
+          <div class="acc-body">
+            <p>A class diagram is <strong>static</strong> (structure). A sequence diagram is <strong>dynamic</strong> (time-ordered messages). Every lifeline is an instance of a class, and every message must match an operation and association in the class diagram.</p>
+          </div>
+        </details>
+        <details>
+          <summary>2. Elements &amp; Combined Fragments (opt, alt, loop)</summary>
+          <div class="acc-body">
+            <div class="tw">
+              <table>
+                <thead><tr><th>Construct</th><th>Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Lifeline</strong></td><td>Dashed vertical line showing an object's existence over time.</td></tr>
+                  <tr><td><strong>Activation Bar</strong></td><td>Rectangle on a lifeline showing when a method is executing.</td></tr>
+                  <tr><td><code>opt [guard]</code></td><td>Optional interaction (runs only if guard is true, e.g. <code>[hasPrerequisite]</code>).</td></tr>
+                  <tr><td><code>alt [c1] / [else]</code></td><td>Mutually exclusive alternative paths (e.g. email exists vs new user).</td></tr>
+                  <tr><td><code>loop 0..n</code></td><td>Iterative interaction (e.g. <code>:Bill</code> iterating over <code>:Purchase</code> items).</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div id="tttStatus" class="sim-status"></div>
           </div>
+        </details>
+      </div>
 
-          <!-- Traffic Light Simulator -->
-          <div class="card">
-            <h3>Interactive: Traffic Light Time-outs (Slide 44b)</h3>
-            <p>Simulate time-out events (<code>after(...)</code>) and sensor triggers (<code>vehicleWaitingToTurn</code>):</p>
-            <div class="sim-controls">
-              <button id="tlTrigger" class="btn btn-primary">Fire Event</button>
-              <button id="tlReset" class="btn">Reset to RedLight</button>
+      <div class="pane" data-pane="diagram" hidden>
+        <div class="fig-card">
+          <h3>Interactive Sequence Diagram: User Registration (Click any participant)</h3>
+          <div class="fig">
+            <svg viewBox="0 0 680 280" width="650" aria-label="Interactive sequence diagram">
+              <defs>
+                <marker id="seqS" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+                  <path d="M0,0 L8,4.5 L0,9 Z" fill="currentColor" />
+                </marker>
+                <marker id="seqR" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+                  <path d="M0,0 L8,4.5 L0,9" fill="none" stroke="currentColor" stroke-width="1.5" />
+                </marker>
+              </defs>
+              <g class="pick" data-title="Actor: User" data-role="Initiates registration by entering details and receives success or error feedback." data-provides="enterDetails()" data-requires=":RegistrationUI">
+                <rect class="box-node" x="25" y="14" width="80" height="30" rx="4" />
+                <text x="65" y="33" text-anchor="middle" font-weight="700" font-size="12" fill="currentColor">User</text>
+              </g>
+              <g class="pick" data-title=":RegistrationUI" data-role="Boundary UI receiving user input and displaying status messages." data-provides="show success / show error" data-requires="Calls register(details) on :RegistrationService">
+                <rect class="box-node" x="155" y="14" width="120" height="30" rx="4" />
+                <text x="215" y="33" text-anchor="middle" font-weight="700" font-size="12" fill="currentColor">:RegistrationUI</text>
+              </g>
+              <g class="pick" data-title=":RegistrationService" data-role="Validates details, checks emailExists(email), and branches via alt fragment." data-provides="register(details), validate()" data-requires=":Database">
+                <rect class="box-node" x="330" y="14" width="145" height="30" rx="4" />
+                <text x="402" y="33" text-anchor="middle" font-weight="700" font-size="12" fill="currentColor">:RegistrationService</text>
+              </g>
+              <g class="pick" data-title=":Database" data-role="Persists new users and checks email uniqueness." data-provides="emailExists(email), saveUser(details)" data-requires="Data store">
+                <rect class="box-node" x="535" y="14" width="110" height="30" rx="4" />
+                <text x="590" y="33" text-anchor="middle" font-weight="700" font-size="12" fill="currentColor">:Database</text>
+              </g>
+
+              <g stroke="currentColor" stroke-dasharray="4 4">
+                <line x1="65" y1="44" x2="65" y2="265" />
+                <line x1="215" y1="44" x2="215" y2="265" />
+                <line x1="402" y1="44" x2="402" y2="265" />
+                <line x1="590" y1="44" x2="590" y2="265" />
+              </g>
+
+              <rect x="135" y="135" width="490" height="120" fill="none" stroke="var(--gold)" stroke-width="1.6" />
+              <text x="145" y="151" font-size="11" font-weight="700" fill="var(--maroon)">alt [email not registered] / [else: email already exists]</text>
+
+              <g font-size="11" fill="currentColor">
+                <line x1="65" y1="70" x2="213" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#seqS)" />
+                <text x="139" y="64" text-anchor="middle">1: enterDetails()</text>
+                <line x1="215" y1="92" x2="400" y2="92" stroke="currentColor" stroke-width="1.5" marker-end="url(#seqS)" />
+                <text x="308" y="86" text-anchor="middle">2: register(details)</text>
+                <line x1="402" y1="116" x2="588" y2="116" stroke="currentColor" stroke-width="1.5" marker-end="url(#seqS)" />
+                <text x="495" y="110" text-anchor="middle">4: emailExists(email)</text>
+                <line x1="402" y1="172" x2="588" y2="172" stroke="currentColor" stroke-width="1.5" marker-end="url(#seqS)" />
+                <text x="495" y="166" text-anchor="middle">6: saveUser(details)</text>
+                <line x1="402" y1="196" x2="217" y2="196" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#seqR)" />
+                <text x="308" y="190" text-anchor="middle">8: success</text>
+                <line x1="135" y1="212" x2="625" y2="212" stroke="var(--gold)" stroke-dasharray="4 4" />
+                <line x1="402" y1="236" x2="217" y2="236" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#seqR)" />
+                <text x="308" y="230" text-anchor="middle">6a: error('Email already used')</text>
+              </g>
+            </svg>
+          </div>
+          <div class="info-box">
+            <h4>Click any lifeline participant above</h4>
+            <p style="margin:0;">Inspect its role, incoming operations, and outgoing messages.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="example" hidden>
+        <div class="card">
+          <h3>Course Registration (Slide 25) &amp; User Registration (Q16)</h3>
+          <p>In both scenarios, an <code>opt</code> or <code>alt</code> combined fragment guards object creation or database persistence so invalid states are prevented.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. STATE DIAGRAM -->
+    <section id="topic-state" class="topic sheet" hidden>
+      <h2>State Diagram</h2>
+      <p class="lead">Describes an object's lifecycle states, instantaneous transitions (<code>trigger [guard] / action</code>), internal behaviors, and time-out events.</p>
+      <div class="chips">
+        <span class="chip"><b>Type:</b> Behavioural</span>
+        <span class="chip"><b>Used in:</b> Requirements &amp; Design</span>
+        <span class="chip"><b>Maps to:</b> State machines</span>
+      </div>
+
+      <div class="sub">
+        <a class="sub-tab" data-pane="theory" href="#state">📘 Theory</a>
+        <a class="sub-tab" data-pane="diagram" href="#state/diagram">📐 Diagram</a>
+        <a class="sub-tab" data-pane="example" href="#state/example">✏️ Example</a>
+      </div>
+
+      <div class="pane" data-pane="theory">
+        <details open>
+          <summary>1. States, Start/End &amp; Transition Syntax</summary>
+          <div class="acc-body">
+            <p><strong>Start state:</strong> solid black circle. <strong>End state:</strong> bull's-eye circle. <strong>Transition label:</strong> <code>trigger [guard] / action</code>.</p>
+            <p><strong>State behaviors (Slide 43):</strong> <code>entry/</code>, <code>exit/</code>, and <code>do/</code> (<code>doActivity</code>).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="pane" data-pane="diagram" hidden>
+        <div class="fig-card">
+          <h3>Interactive Traffic Light State Machine (Slide 44b)</h3>
+          <div class="info-box" style="margin-top:0;">
+            <div id="tlStatus">Current State: <strong>RedLight</strong></div>
+            <div class="btn-row">
+              <button type="button" id="tlTrigger">Fire: after(30s)</button>
+              <button type="button" class="alt" id="tlReset">Reset to RedLight</button>
             </div>
-            <div id="tlStatus" class="sim-status"></div>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- Module 7: Activity Diagrams -->
-      <section id="activity" class="module-section">
-        <div class="module-header">
-          <div>
-            <div class="module-tag">Module 07</div>
-            <h2>Activity Diagrams &amp; Swimlanes</h2>
-          </div>
-          <span class="slide-ref">Slides 45 – 48</span>
+      <div class="pane" data-pane="example" hidden>
+        <div class="card">
+          <h3>Example Transition (Q13)</h3>
+          <p><code>Placed -&gt; Paid : paymentReceived [amount &gt;= total] / sendReceipt()</code></p>
         </div>
+      </div>
+    </section>
 
-        <div class="grid-2">
-          <div class="card">
-            <h3>Representing Concurrency (Slide 47)</h3>
+    <!-- 6. ACTIVITY DIAGRAM -->
+    <section id="topic-activity" class="topic sheet" hidden>
+      <h2>Activity Diagram</h2>
+      <p class="lead">Models workflows, algorithms, concurrent execution via Forks &amp; Joins, and class responsibilities using Swimlanes.</p>
+      <div class="chips">
+        <span class="chip"><b>Type:</b> Behavioural</span>
+        <span class="chip"><b>Used in:</b> Process Modeling</span>
+        <span class="chip"><b>Maps to:</b> Workflows &amp; Threads</span>
+      </div>
+
+      <div class="sub">
+        <a class="sub-tab" data-pane="theory" href="#activity">📘 Theory</a>
+        <a class="sub-tab" data-pane="diagram" href="#activity/diagram">📐 Diagram</a>
+        <a class="sub-tab" data-pane="example" href="#activity/example">✏️ Example</a>
+      </div>
+
+      <div class="pane" data-pane="theory">
+        <details open>
+          <summary>1. Concurrency: Fork, Join &amp; Rendezvous (Slide 47)</summary>
+          <div class="acc-body">
             <ul>
-              <li><strong>Fork:</strong> 1 incoming transition → multiple outgoing transitions (execution splits into concurrent threads).</li>
-              <li><strong>Join:</strong> Multiple incoming transitions → 1 outgoing transition (waits until <em>all</em> incoming threads complete).</li>
-              <li><strong>Rendezvous:</strong> Multiple incoming → multiple outgoing transitions (all outgoing fire once all incoming occur).</li>
+              <li><strong>Fork:</strong> 1 incoming → multiple outgoing transitions (splits into concurrent threads).</li>
+              <li><strong>Join:</strong> Multiple incoming → 1 outgoing transition (waits until all incoming threads complete).</li>
+              <li><strong>Rendezvous:</strong> Multiple incoming → multiple outgoing transitions.</li>
             </ul>
-            <div class="callout purple">
-              <strong>Swimlanes (Slide 48):</strong> Partition activities across collaborating classes (e.g., <code>Student</code> vs <code>CourseSection</code>) so ownership of each step is explicit.
-            </div>
           </div>
+        </details>
+        <details>
+          <summary>2. Swimlanes (Slide 48)</summary>
+          <div class="acc-body">
+            <p>Swimlanes partition activities across collaborating classes (e.g., <code>Student</code> vs <code>CourseSection</code>) so ownership is explicit.</p>
+          </div>
+        </details>
+      </div>
 
-          <div class="card">
-            <h3>Course Registration Swimlanes (Slide 48)</h3>
-            <div class="diagram-box" style="margin:0;">
-              <svg viewBox="0 0 380 310" width="350" aria-label="Activity diagram with swimlanes">
-                <!-- Swimlane borders -->
-                <rect x="10" y="10" width="180" height="290" fill="none" stroke="currentColor" stroke-width="1.5" />
-                <rect x="190" y="10" width="180" height="290" fill="none" stroke="currentColor" stroke-width="1.5" />
-                <line x1="10" y1="36" x2="370" y2="36" stroke="currentColor" stroke-width="1.5" />
-                <text x="100" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Student</text>
-                <text x="280" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">CourseSection</text>
+      <div class="pane" data-pane="diagram" hidden>
+        <div class="fig-card">
+          <h3>Interactive Swimlanes: Course Registration (Click any node)</h3>
+          <div class="fig">
+            <svg viewBox="0 0 380 295" width="350" aria-label="Activity diagram with swimlanes">
+              <rect x="10" y="10" width="180" height="275" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <rect x="190" y="10" width="180" height="275" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <line x1="10" y1="36" x2="370" y2="36" stroke="currentColor" stroke-width="1.5" />
+              <text x="100" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Student</text>
+              <text x="280" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">CourseSection</text>
 
-                <!-- Start -->
-                <circle cx="215" cy="64" r="8" fill="currentColor" />
-                <line x1="223" y1="64" x2="240" y2="64" stroke="currentColor" stroke-width="1.4" />
-                <rect x="242" y="48" width="116" height="32" rx="10" fill="var(--bg-muted)" stroke="currentColor" />
-                <text x="300" y="68" text-anchor="middle" font-size="10" fill="currentColor">Receive request</text>
+              <circle cx="215" cy="62" r="7" fill="currentColor" />
+              <line x1="222" y1="62" x2="240" y2="62" stroke="currentColor" />
+              <g class="pick" data-title="Receive course registration request" data-role="Entry activity in CourseSection swimlane before the Fork." data-provides="Starts workflow" data-requires="Forks into concurrent checks">
+                <rect class="box-node" x="242" y="46" width="116" height="32" rx="10" />
+                <text x="300" y="66" text-anchor="middle" font-size="10.5" fill="currentColor">Receive request</text>
+              </g>
 
-                <!-- Fork Bar -->
-                <line x1="280" y1="80" x2="280" y2="100" stroke="currentColor" stroke-width="1.4" />
-                <rect x="90" y="100" width="220" height="5" fill="currentColor" />
+              <rect x="90" y="96" width="220" height="5" fill="currentColor" />
+              <line x1="280" y1="78" x2="280" y2="96" stroke="currentColor" />
 
-                <!-- Concurrent Branches -->
-                <line x1="110" y1="105" x2="110" y2="124" stroke="currentColor" stroke-width="1.4" />
-                <rect x="46" y="124" width="128" height="32" rx="10" fill="var(--primary-soft)" stroke="var(--primary)" />
-                <text x="110" y="144" text-anchor="middle" font-size="10" fill="currentColor">Check prerequisites</text>
+              <g class="pick" data-title="Check prerequisites" data-role="Concurrent activity in Student swimlane." data-provides="Prerequisite verification" data-requires="Synchronizes at Join bar">
+                <rect class="box-node" x="46" y="120" width="128" height="32" rx="10" />
+                <text x="110" y="140" text-anchor="middle" font-size="10.5" fill="currentColor">Check prerequisites</text>
+              </g>
+              <g class="pick" data-title="Verify course not full" data-role="Concurrent activity in CourseSection swimlane." data-provides="Capacity check" data-requires="Synchronizes at Join bar">
+                <rect class="box-node" x="218" y="120" width="124" height="32" rx="10" />
+                <text x="280" y="140" text-anchor="middle" font-size="10.5" fill="currentColor">Verify not full</text>
+              </g>
 
-                <line x1="280" y1="105" x2="280" y2="124" stroke="currentColor" stroke-width="1.4" />
-                <rect x="218" y="124" width="124" height="32" rx="10" fill="var(--primary-soft)" stroke="var(--primary)" />
-                <text x="280" y="144" text-anchor="middle" font-size="10" fill="currentColor">Verify not full</text>
+              <line x1="110" y1="101" x2="110" y2="120" stroke="currentColor" />
+              <line x1="280" y1="101" x2="280" y2="120" stroke="currentColor" />
+              <line x1="110" y1="152" x2="110" y2="196" stroke="currentColor" />
+              <line x1="280" y1="152" x2="280" y2="196" stroke="currentColor" />
+              <rect x="90" y="196" width="220" height="5" fill="currentColor" />
 
-                <!-- Join Bar -->
-                <line x1="110" y1="156" x2="110" y2="206" stroke="currentColor" stroke-width="1.4" />
-                <line x1="280" y1="156" x2="280" y2="206" stroke="currentColor" stroke-width="1.4" />
-                <rect x="90" y="206" width="220" height="5" fill="currentColor" />
-
-                <!-- Complete -->
-                <line x1="280" y1="211" x2="280" y2="228" stroke="currentColor" stroke-width="1.4" />
-                <rect x="218" y="228" width="124" height="32" rx="10" fill="var(--success-soft)" stroke="var(--success)" />
-                <text x="280" y="248" text-anchor="middle" font-size="10" fill="currentColor">Complete registration</text>
-
-                <!-- End -->
-                <line x1="280" y1="260" x2="280" y2="275" stroke="currentColor" stroke-width="1.4" />
-                <circle cx="280" cy="284" r="9" fill="none" stroke="currentColor" stroke-width="1.5" />
-                <circle cx="280" cy="284" r="5" fill="currentColor" />
-              </svg>
-            </div>
+              <g class="pick" data-title="Complete registration" data-role="Runs only after BOTH concurrent branches reach the Join bar." data-provides="Finalizes enrollment" data-requires="End state">
+                <rect class="box-node" x="218" y="218" width="124" height="32" rx="10" />
+                <text x="280" y="238" text-anchor="middle" font-size="10.5" fill="currentColor">Complete registration</text>
+              </g>
+              <line x1="280" y1="201" x2="280" y2="218" stroke="currentColor" />
+              <line x1="280" y1="250" x2="280" y2="266" stroke="currentColor" />
+              <circle cx="280" cy="274" r="8" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="280" cy="274" r="4" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="info-box">
+            <h4>Click any activity above</h4>
+            <p style="margin:0;">Inspect how activities are partitioned across Swimlanes and synchronized by Fork/Join.</p>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- Quiz -->
-      <section id="quiz" class="module-section">
-        <div class="module-header">
-          <div>
-            <div class="module-tag">Assessment</div>
-            <h2>Self-Check Quiz</h2>
-          </div>
-          <span id="quizScore" class="slide-ref">Score: 0 / 6 (0 answered)</span>
+      <div class="pane" data-pane="example" hidden>
+        <div class="card">
+          <h3>Concurrency Example</h3>
+          <p>Checking prerequisites (<code>Student</code>) and verifying seat availability (<code>CourseSection</code>) run in parallel after the Fork bar and merge at the Join bar before registration completes.</p>
         </div>
-        <div id="quizContainer"></div>
-      </section>
+      </div>
+    </section>
 
-      <footer class="site-footer">
-        <span>Software Modeling – UML • Interactive Study Reference</span>
-        <span>Based on Lethbridge &amp; Laganière (2005) &amp; Prof. Zarras</span>
-      </footer>
-    </main>
-  </div>
+    <!-- 7. MODEL ANSWER KEY -->
+    <section id="topic-answers" class="topic sheet" hidden>
+      <h2>Software Modeling: Model Answer Key</h2>
+      <p class="lead">Complete 40-mark exam answer key (Section A: Q1–Q8, Section B: Q9–Q13, Section C: Q14–Q16).</p>
+      <div class="chips">
+        <span class="chip"><b>Full Marks:</b> 40</span>
+        <span class="chip"><b>Time:</b> 1 Hour</span>
+        <span class="chip"><b>Coverage:</b> All 16 Questions</span>
+      </div>
+
+      <div class="sub">
+        <a class="sub-tab" data-pane="theory" href="#answers">📘 Section A &amp; B (Q1–Q13)</a>
+        <a class="sub-tab" data-pane="diagram" href="#answers/diagram">📐 Section C (Q14–Q16)</a>
+        <a class="sub-tab" data-pane="example" href="#answers/example">✏️ Full README</a>
+      </div>
+
+      <div class="pane" data-pane="theory">
+        <details open>
+          <summary>SECTION A: Short Answers (Q1 – Q8 · 8 × 1 = 8 marks)</summary>
+          <div class="acc-body">
+            <p><strong>Q1. Define a UML use case diagram:</strong> A behavioural diagram showing functional requirements as use cases, actors, and relationships inside a system boundary.</p>
+            <p><strong>Q2. What is a package?</strong> A general-purpose grouping mechanism (namespace) organizing related elements into one cohesive unit, drawn as a tabbed folder.</p>
+            <p><strong>Q3. What does multiplicity specify?</strong> How many instances of one class can be linked to a single instance of an associated class (<code>1</code>, <code>0..1</code>, <code>*</code>, <code>1..*</code>).</p>
+            <p><strong>Q4. What is a reflexive association?</strong> An association from a class to itself (e.g., an <code>Employee</code> manages other <code>Employees</code>).</p>
+            <p><strong>Q5. Aggregation vs. Composition:</strong> In aggregation (hollow diamond), parts can exist independently; in composition (filled diamond), parts depend on the whole's lifecycle.</p>
+            <p><strong>Q6. What does a lifeline represent?</strong> One participant (object) and its existence over time (dashed vertical line).</p>
+            <p><strong>Q7. What is a trigger?</strong> The event causing a transition to fire when in the source state (e.g. <code>paymentReceived</code>).</p>
+            <p><strong>Q8. Purpose of a fork:</strong> Splits one incoming flow into two or more concurrent (parallel) flows, later synchronized by a join.</p>
+          </div>
+        </details>
+        <details>
+          <summary>SECTION B: Short Questions (Q9 – Q13 · 4 × 4 = 16 marks)</summary>
+          <div class="acc-body">
+            <p><strong>Q9. Purpose of Use Case Diagram:</strong> Captures <em>what</em> the system should do; defines scope; Actors (primary/secondary) sit outside boundary; Use cases (verb phrases) sit inside.</p>
+            <p><strong>Q10. Package Dependency:</strong> Client <code>---&gt;</code> Supplier. Supplier changes (renaming, signature changes, behaviour changes) break the client (e.g. <code>UI</code> → <code>Business</code>).</p>
+            <p><strong>Q11. Association vs. Aggregation vs. Composition:</strong> Association = general link (<code>Teacher</code>–<code>Student</code>); Aggregation = shared part-whole (<code>Department</code>–<code>Teachers</code>); Composition = exclusive lifecycle (<code>House</code>–<code>Rooms</code>).</p>
+            <p><strong>Q12. Sequence Diagram Collaboration:</strong> Lifelines (existence), Messages (solid = sync, open = async, dashed = return), Activation bars (active execution period).</p>
+            <p><strong>Q13. States &amp; Transitions:</strong> <code>trigger [guard] / action</code> (e.g., <code>Placed -&gt; Paid : paymentReceived [amount &gt;= total] / sendReceipt()</code>).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="pane" data-pane="diagram" hidden>
+        <div class="card">
+          <h3>Q14. File Application Use Case Diagram (8 marks)</h3>
+          <p><strong>Actor:</strong> <code>User</code> · <strong>General:</strong> <code>Open File</code> · <strong>Specializations:</strong> <code>Open by Typing Name</code>, <code>Open by Browsing</code> · <strong>&lt;&lt;include&gt;&gt;:</strong> <code>Validate File Name</code>, <code>Display Folder Contents</code> · <strong>&lt;&lt;extend&gt;&gt;:</strong> <code>Show File-Not-Found Message</code>. (See interactive diagram in <a href="#usecase/diagram">Use Case Diagram</a>.)</p>
+        </div>
+        <div class="card">
+          <h3>Q15. Company, Branch, Employee &amp; Address (8 marks)</h3>
+          <p><code>Company 1 ◆── 1..* Branch</code> (Composition), <code>Branch 1 ◇── 0..* Employee</code> (Aggregation), <code>Company/Branch/Employee * ──▶ 1 Address</code> (Association), <code>Manager/Developer ──▷ Employee</code> (Generalization), <code>Employee ..▷ Payable</code> (Interface). (See interactive diagram in <a href="#class/diagram">Class Diagram</a>.)</p>
+        </div>
+        <div class="card">
+          <h3>Q16. User Registration Sequence Diagram (8 marks)</h3>
+          <p>Participants: <code>User</code>, <code>:RegistrationUI</code>, <code>:RegistrationService</code>, <code>:Database</code> with <code>alt [email not registered] / [email already exists]</code>. (See interactive diagram in <a href="#sequence/diagram">Sequence Diagram</a>.)</p>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="example" hidden>
+        <div class="card">
+          <h3>Full Combined README</h3>
+          <p>The complete combined documentation (Website guide + Model Answer Key Q1–Q16 with Mermaid diagrams) is available in <a href="https://github.com/antor1112225/software-modeling-uml-guide/blob/main/README.md" target="_blank" rel="noopener">GitHub README.md ↗</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Software Modeling (UML) · Interactive UML Diagram Studio ·
+    <a href="https://github.com/antor1112225/software-modeling-uml-guide" target="_blank" rel="noopener">antor1112225/software-modeling-uml-guide</a>
+  </footer>
 
   <script src="app.js"></script>
 </body>
